@@ -26,4 +26,4 @@ Rules for an agent working in this repo: privacy, skill evaluation and working c
 
 ## Backlog
 
-- This repo has no `BACKLOG.md` yet. Add one when open work is queued, following `~/projects/backlog-system/docs/convention.md`; keep open items there rather than in plans or notes.
+- Open work lives only in `BACKLOG.md`, following `~/projects/backlog-system/docs/convention.md`; keep open items there rather than in plans or notes.

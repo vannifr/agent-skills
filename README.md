@@ -81,4 +81,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 MIT — see [LICENSE](LICENSE).
 
-Agent instructions: `AGENTS.md`.
+Agent instructions: `AGENTS.md`. Open work: `BACKLOG.md`.
