@@ -16,3 +16,6 @@ htmlcov/
 # Agent tool state
 .remember/
 .claude/
+.env
+.env.*
+!.env.example
