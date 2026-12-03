@@ -182,6 +182,30 @@ in `pre-push` is a sham check that always reports "0 commits scanned."
 and CI scans the push again, diff-scoped — `pre-push` therefore only
 needs to repeat `verify`, not gitleaks.
 
+## Pipeline and verify speed: faster without skipping checks
+
+A slow chain gets bypassed, so speed is part of parity. Work through this
+when the local verify or the CI run takes longer than people will wait for:
+
+1. **Measure per step before optimizing** (e.g. the CI CLI's per-step
+   durations) and record the numbers in the audit or goal. Re-measure after.
+2. **No double runs.** Collect coverage in the same test run (e.g. a
+   coverage environment variable plus a report command), not in a second
+   full run under a coverage wrapper.
+3. **Keep non-blocking and network-bound steps out of the dependency chain**
+   of the heavy blocking step (link checks, advisory audits).
+4. **Fail fast locally.** Put cheap, network-free or often-failing checks
+   (lint, links) before the long verify in `pre-push`.
+5. **Verify evidence is per tree hash.** If the hook records "verify passed",
+   it must record it for the tree being committed (the index), not the
+   working tree. Test a partial commit (`git commit -- <path>`), a
+   partially staged file and untracked files.
+6. **Parity exceptions are listed with a reason in a tested file.** A
+   speed-up that works through a skip switch is a bypass, not a speed-up.
+7. **Registers and specs must not cite line numbers of files that change
+   often** (the CI file): a shorter pipeline silently breaks the reference.
+   Anchor on step names, or run the register check after every CI change.
+
 ## Trunk-based is only a gate if you also check it per push
 
 Trunk-based development ("commit small and often, no long-lived

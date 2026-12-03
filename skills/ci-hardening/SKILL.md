@@ -116,6 +116,13 @@ versus `git ls-files`; which images are unpinned. Then walk the checklist.
       [selftest-patterns.md](references/selftest-patterns.md).
 - [ ] Is every advisory step (`failure: ignore`, `allow_failure`) listed
       with a written reason? Otherwise it is a gate that cannot fail.
+- [ ] Are advisory and network-bound steps kept out of the `depends_on`
+      chain of the heavy blocking steps? Otherwise a slow or flaky advisory
+      step delays or breaks the gate it was meant not to affect.
+- [ ] Does a speed-up leave performance measurements valid? Heavy steps
+      running in parallel with a timing-sensitive step (e.g. a lab
+      performance audit measuring blocking time) distort its numbers. Mark
+      the timing-sensitive steps and re-measure after every pipeline change.
 - [ ] Does the step run the intended binary? A package runner can resolve
       the name to an unrelated package that prints a greeting and exits 0.
       Require a tool-specific evidence line (version, score, count).
