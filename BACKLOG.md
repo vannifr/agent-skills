@@ -8,7 +8,8 @@ Open werk volgens de conventie van backlog-system.
 
 ## Volgende
 
-- Lokale kopieen in kairos (cross-browser-render-check, nfr-gap-audit, responsive-visual-review) en content-os (brand-first-impression) synchroniseren met de bron of vervangen door verwijzing (peer-eigendom: patch + melding).
+- Lokale kopieen in kairos (cross-browser-render-check, nfr-gap-audit, responsive-visual-review) en content-os (brand-first-impression) synchroniseren met de bron of vervangen door verwijzing (peer-eigendom: patch + melding; agent-config raakt ze niet aan).
+- Herbeoordeel rond 2026-12-17 met `session-stats`/transcripts (afspraak agent-config: manifest nu niet uitbreiden, sessies kiezen zelf via de globale regel); voeg dan per projecttype toe wat echt gebruikt is.
 - Per skill beslissen: aanzetten via manifest, samenvoegen of verwijderen als na 30 dagen nog 0 gebruik.
 - Gebruiksmeting herhalen met `scan.py`-aanpak, opslaan als script in `scripts/`.
 
