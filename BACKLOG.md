@@ -4,11 +4,13 @@ Open werk volgens de conventie van backlog-system.
 
 ## Nu
 
-Geen.
+- Skill-gebruik meten: 2026-12-03 analyse toont 0 Skill-aanroepen voor 11 van 12 skills (ci-hardening 1x grid-bot, ci-local-parity 1x liberatingstructures-be via bestandsread). Oorzaak-hypothese: globaal `off` + manifest `project-skills.json` dekt 2 van 12; kairos/content-os hebben lokale kopieen die afwijken van de bron.
 
 ## Volgende
 
-Geen.
+- Lokale kopieen in kairos (cross-browser-render-check, nfr-gap-audit, responsive-visual-review) en content-os (brand-first-impression) synchroniseren met de bron of vervangen door verwijzing (peer-eigendom: patch + melding).
+- Per skill beslissen: aanzetten via manifest, samenvoegen of verwijderen als na 30 dagen nog 0 gebruik.
+- Gebruiksmeting herhalen met `scan.py`-aanpak, opslaan als script in `scripts/`.
 
 ## Geblokkeerd
 
