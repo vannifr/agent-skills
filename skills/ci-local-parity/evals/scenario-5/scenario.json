@@ -1,0 +1,4 @@
+{
+  "description": "Local push gate is green but CI is red, and the push wrapper is slow and unsafe",
+  "include": ["./inputs"]
+}

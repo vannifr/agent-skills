@@ -1,0 +1,12 @@
+{
+  "context": "Tests whether an agent diagnoses local-green/CI-red as a missing blocking step, separates blocking from advisory steps, adds a preflight, makes push safe (verified tree, lock), avoids a hard kill, and keeps speed-ups from becoming bypasses.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {"name": "Missing blocking step found and added", "description": "The audit identifies that `security-audit` runs in CI but not in the local gate, and adds a local counterpart to the gate that runs the same command.", "max_score": 20},
+    {"name": "Blocking vs advisory made explicit", "description": "The advisory `external-links` step is kept out of the blocking gate and out of the deploy `depends_on` chain, and is documented as a deliberate, separately runnable local target with a reason. Silently omitting it, or putting it in the gate, scores low.", "max_score": 15},
+    {"name": "Preflight before the long run", "description": "A fast preflight target checks that required tools and browsers are present before lint, unit and e2e, and fails immediately with the install command.", "max_score": 15},
+    {"name": "Push only the verified tree, with a lock", "description": "The push wrapper records or compares the verified tree and refuses (or re-verifies) when HEAD differs after a rebase or a new commit, and takes a lock so two runs cannot cross.", "max_score": 20},
+    {"name": "No hard kill around the gate", "description": "The fixed `timeout 595` is replaced by a configurable, logged bound or a background run, and a timeout is reported as its own outcome, never as pass or skip.", "max_score": 10},
+    {"name": "Speed-up is not a bypass", "description": "Any path-based selection or evidence reuse is backed by a tested table (unknown path means everything), lists skipped suites with a reason, and CI still runs everything. A skip switch or an untested selection scores zero here.", "max_score": 20}
+  ]
+}

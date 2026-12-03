@@ -34,6 +34,13 @@ existing one:
       scan), is there an *explicit*, separately runnable local command
       that covers it? Is that gap *literally* documented (in
       CLAUDE.md/AGENTS.md/README), not silently assumed?
+- [ ] **Is every CI step classified as blocking or advisory?** A blocking
+      step has a local counterpart inside the gate. An advisory step
+      (`failure: ignore`, `allow_failure`) stays out of the gate, but gets
+      an optional, separately runnable local target and a written line
+      saying so; otherwise nobody can tell a deliberate omission from a
+      forgotten step. A missing blocking step is the classic "local green,
+      CI red".
 - [ ] **Is parity itself enforced by a test, not just agreed?** A test
       that parses the CI config and the `verify` script and fails when a
       sub-script of `verify` is not called by any CI step, or when a CI
@@ -195,16 +202,40 @@ when the local verify or the CI run takes longer than people will wait for:
 3. **Keep non-blocking and network-bound steps out of the dependency chain**
    of the heavy blocking step (link checks, advisory audits).
 4. **Fail fast locally.** Put cheap, network-free or often-failing checks
-   (lint, links) before the long verify in `pre-push`.
+   (lint, links) before the long verify in `pre-push`. Start with a
+   preflight (a "doctor" target) that checks, in seconds, that every tool,
+   browser, service and token the gate needs is present, and fails at once
+   with the exact install command. A missing browser binary found after
+   five minutes of end-to-end tests costs a full rerun.
 5. **Verify evidence is per tree hash.** If the hook records "verify passed",
    it must record it for the tree being committed (the index), not the
    working tree. Test a partial commit (`git commit -- <path>`), a
-   partially staged file and untracked files.
+   partially staged file and untracked files. The same applies at push
+   time: push only the tree that was verified. If HEAD differs from the
+   verified tree (a commit made during the run, a rebase onto new remote
+   commits), refuse or re-verify, and take a lock so two concurrent runs
+   cannot cross and push an untested commit.
 6. **Parity exceptions are listed with a reason in a tested file.** A
    speed-up that works through a skip switch is a bypass, not a speed-up.
 7. **Registers and specs must not cite line numbers of files that change
    often** (the CI file): a shorter pipeline silently breaks the reference.
    Anchor on step names, or run the register check after every CI change.
+
+8. **Path-driven selection is allowed as a speed-up, never as an
+   exception.** After a rebase the tree changes; re-running everything is
+   safe but slow. A table from path pattern to suite lets the local gate
+   re-run only what the changed paths touch. Conditions: the table lives in
+   one tested file; a test fails when a tracked path matches no row; an
+   unknown path means run everything; every skipped suite appears in the
+   table with its reason; CI always runs everything. Without these, it is
+   the skip switch from point 6.
+9. **No hard kill around the gate.** A fixed timeout that kills the gate in
+   a long step (e.g. a quality scan) turns a slow gate into a failed push.
+   Bound every wait, but make the bound configurable and logged, run the
+   long step in the background with progress, and report "timed out" as
+   its own outcome, never as a pass or a silent skip.
+10. **Run independent steps in parallel** (audit, unit tests, end-to-end):
+    it saves wall-clock time without reducing coverage.
 
 ## Trunk-based is only a gate if you also check it per push
 

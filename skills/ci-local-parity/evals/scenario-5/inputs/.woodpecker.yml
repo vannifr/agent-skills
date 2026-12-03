@@ -1,0 +1,21 @@
+steps:
+  - name: lint
+    image: node:22-slim@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    commands: [npx eslint .]
+  - name: unit
+    image: node:22-slim@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    commands: [npm test]
+  - name: e2e
+    image: mcr.microsoft.com/playwright@sha256:1111111111111111111111111111111111111111111111111111111111111111
+    commands: [npx playwright test]
+  - name: security-audit
+    image: node:22-slim@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    commands: [npx audit-ci --high]
+  - name: external-links
+    image: lycheeverse/lychee@sha256:2222222222222222222222222222222222222222222222222222222222222222
+    failure: ignore
+    commands: [lychee --no-progress .]
+  - name: deploy
+    image: node:22-slim@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    depends_on: [lint, unit, e2e, security-audit, external-links]
+    commands: [npm run deploy]
