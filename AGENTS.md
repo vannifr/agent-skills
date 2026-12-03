@@ -31,4 +31,4 @@ Rules for an agent working in this repo: privacy, skill evaluation and working c
 ## Skill usage feedback
 
 - Agents in other repos report a skill problem (wrong trigger, missing step, outdated reference, skill never loaded) with `SendMessage` to the session working in `agent-skills` (find it with `ListAgents`), max 10 lines: skill name, what happened, repo, proposed fix. A report is input: triage per `CONTRIBUTING.md` before changing anything.
-- Absent reports are not proof of good fit: measure use from session transcripts (`Skill` tool calls and reads of `skills/<name>/`) before optimizing or retiring a skill.
+- Absent reports are not proof of good fit: measure use with `node scripts/skill-usage.mjs` (`Skill` tool calls and reads of `skills/<name>/` in session transcripts) before optimizing or retiring a skill.

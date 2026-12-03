@@ -8,9 +8,8 @@ Open werk volgens de conventie van backlog-system.
 
 ## Volgende
 
-- Herbeoordeel rond 2026-12-17 met `session-stats`/transcripts (afspraak agent-config: manifest nu niet uitbreiden, sessies kiezen zelf via de globale regel); voeg dan per projecttype toe wat echt gebruikt is.
+- Herbeoordeel rond 2026-12-17 met `node scripts/skill-usage.mjs` en `session-stats` (afspraak agent-config: manifest nu niet uitbreiden, sessies kiezen zelf via de globale regel); voeg dan per projecttype toe wat echt gebruikt is.
 - Per skill beslissen: aanzetten via manifest, samenvoegen of verwijderen als na 30 dagen nog 0 gebruik.
-- Gebruiksmeting herhalen met `scan.py`-aanpak, opslaan als script in `scripts/`.
 
 ## Geblokkeerd
 
