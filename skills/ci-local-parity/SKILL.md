@@ -180,7 +180,7 @@ step.
 skip tests silently. The owner may accept a bounded relaxation of "local
 equals CI": confirm it with the owner, report what failed only in the
 restricted environment, and run those checks outside it for the proof. CI
-stays the authority. Details: `ci-hardening`, `references/local-hooks.md`.
+stays the authority. Details: `ci-hardening` and its `references/local-hooks.md`.
 
 **Gitleaks belongs in `pre-commit`, not again in `pre-push`.** At push
 time there's normally nothing staged, so `gitleaks git --pre-commit --staged`

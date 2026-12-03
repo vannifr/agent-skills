@@ -63,6 +63,24 @@ bounded relaxation of "local equals CI" (confirm it with the owner):
 Tests that fail only in the sandbox (sockets) are not skipped: report them
 as a sandbox limitation and run them outside it for the proof.
 
+## Pushing only what was verified
+
+A push wrapper that verifies and then runs `git push` pushes whatever HEAD
+is at the end, not what was verified.
+
+- Record the tree hash (`git rev-parse HEAD^{tree}`) after a green run and
+  compare it just before the push. A difference (a commit made during the
+  run, a rebase onto new remote commits) means refuse or re-verify.
+- Take a lock (e.g. `flock` on a file in the git dir) so two concurrent runs
+  cannot cross; the second one waits or exits with a clear message.
+- Run a preflight first: check in seconds that every tool, browser, service
+  and token the gate needs is present, and fail with the install command.
+- Do not wrap the gate in a fixed kill timeout. Make the bound configurable
+  and logged, and report a timeout as its own outcome. Test: a stubbed slow
+  step times out and the wrapper neither pushes nor reports success.
+- Test the wrapper with a temporary repository: a commit added mid-run is
+  not pushed, and two simultaneous runs do not both push.
+
 ## Who runs what outside the restricted environment
 
 Before a step that an agent would run outside its restricted environment (a
