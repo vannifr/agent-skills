@@ -11,6 +11,7 @@ Open werk volgens de conventie van backlog-system.
 - Herbeoordeel rond 2026-12-17 met `node scripts/skill-usage.mjs` en `session-stats` (afspraak agent-config: manifest nu niet uitbreiden, sessies kiezen zelf via de globale regel); voeg dan per projecttype toe wat echt gebruikt is.
 - Per skill beslissen: aanzetten via manifest, samenvoegen of verwijderen als na 30 dagen nog 0 gebruik.
 - Test-lagen en sharding generaliseren (verzoek software-factory 2026-12-04): uitbreiding van `ci-local-parity` (punt 8 must-fail-bewijs, lichte/zware laag, sharding max 2 met telling > 0, node_modules/npm-cache-hergebruik; detail in `references/`), geen nieuwe skill. Default: pas oppakken als de factory-versie met meetresultaat er is; evals/overlap.md bijwerken, niet publiceren.
+- `ci-local-parity` punt 5 en 8 aanvullen (delta agent-config 2026-12-04, 4 rode pipelines; referenties `agent-config/scripts/verify-stamp.py`, `hook-lane.py`): (1) stempel ook `git ls-files -v` (alles behalve `H`) laten controleren, `status --porcelain` ziet assume-unchanged/skip-worktree niet; (2) pre-push controleert de boom van elke sha uit stdin, geen regels/verwijdering/onbekende sha = geen stempel; (3) stempel dekt alleen de boom, toestand buiten de boom blijft in pre-push, korte maximale leeftijd; (4) gewijzigde tests draaien in een verse clone op een ander pad. Default: samen met het test-lagen-item doen, generiek en zonder namen; must-fail-probes in `evals/simulation.md`.
 
 ## Geblokkeerd
 
