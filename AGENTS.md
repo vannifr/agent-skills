@@ -9,6 +9,7 @@ Rules for an agent working in this repo: privacy, skill evaluation and working c
 - deploy: Tessl registry publication from this repo, only after the full "Definition of done for a public skill" in `CONTRIBUTING.md`; never as part of feedback processing
 - sensitivity: public, English only, generic (no names, hosts, domains or figures from one run)
 - kind: content
+- deviates: R14 (bundled copy of scripts/secret-scan.sh, equality enforced by scripts/secret-scan.test.mjs)
 - check: `structure-lint`, `structure-tests`, `shellcheck`, `docs-check` (the steps in `.woodpecker.yml`)
 
 ## Privacy
