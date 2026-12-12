@@ -211,7 +211,10 @@ when the local verify or the CI run takes longer than people will wait for:
    it must record it for the tree being committed (the index), not the
    working tree. Test a partial commit (`git commit -- <path>`), a
    partially staged file and untracked files. The same applies at push
-   time: push only the tree that was verified. If HEAD differs from the
+   time: push only the tree that was verified, checking the tree of every
+   sha on the hook's stdin rather than `HEAD`. Also refuse a stamp when
+   `git ls-files -v` shows any entry other than `H` (assume-unchanged or
+   skip-worktree hides edits from `git status`). If HEAD differs from the
    verified tree (a commit made during the run, a rebase onto new remote
    commits), refuse or re-verify, and take a lock so two concurrent runs
    cannot cross and push an untested commit.
@@ -228,7 +231,9 @@ when the local verify or the CI run takes longer than people will wait for:
    one tested file; a test fails when a tracked path matches no row; an
    unknown path means run everything; every skipped suite appears in the
    table with its reason; CI always runs everything. Without these, it is
-   the skip switch from point 6.
+   the skip switch from point 6. Each condition needs a must-fail test: a
+   code, hook, pipeline or heavy-test change, an unknown path and an empty
+   list must all select the full layer.
 9. **No hard kill around the gate.** A fixed timeout that kills the gate in
    a long step (e.g. a quality scan) turns a slow gate into a failed push.
    Bound every wait, but make the bound configurable and logged, run the
@@ -236,6 +241,14 @@ when the local verify or the CI run takes longer than people will wait for:
    its own outcome, never as a pass or a silent skip.
 10. **Run independent steps in parallel** (audit, unit tests, end-to-end):
     it saves wall-clock time without reducing coverage.
+11. **Layer the suite, stamp the tree, shard the heavy part.** Light layer
+    in `pre-commit`, full layer in `pre-push` or CI, chosen by a fail-closed
+    path table with must-fail tests; one stamp per tree instead of three
+    runs; shards capped at runner capacity, each with a count above zero;
+    one install reused between steps. Details, probes and the stamp rules
+    (`git ls-files -v`, per-sha check from stdin, outside-tree state, short
+    maximum age, fresh clone at another path) are in
+    [references/test-layers.md](references/test-layers.md).
 
 ## Trunk-based is only a gate if you also check it per push
 
