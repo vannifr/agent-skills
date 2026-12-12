@@ -42,6 +42,14 @@ test-integrity gate and of any hygiene test on the agent instruction files
 test can count as a removal that demands an explicit trailer, and a hygiene
 test can block the patch.
 
+An owner-side publish gate for agent work uses an **allowlist**, not a
+denylist: only documentation markdown may go out unsigned; code, tests,
+build files, hooks and CI files wait for a signature. A denylist of
+dangerous paths proved leaky review round after review round (a missed path
+or a renamed file slips through), an allowlist fails closed. Whenever the
+rules say "pipeline and gate files are protected", pair them with this
+allowlist rule and a must-fail test per class.
+
 Also check that the files that decide the gate (scan script, wrapper,
 sabotage drill) are under the same protection. If they are not, a weakening
 can slip past it: report that as a finding.

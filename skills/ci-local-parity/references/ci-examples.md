@@ -138,6 +138,23 @@ for `rm`, even if the file itself is root-owned) — not with
 `sudo chown -R`, which asks for a password that doesn't exist in a
 non-interactive sandbox.
 
+**Tests that touch users, uids, file ownership or permissions need a second
+run as root.** A CI image usually runs as root, a developer shell does not:
+a lookup of a named account, a "foreign owner" check or a permission
+assertion can pass locally and fail in CI. Run those tests once as the
+image's default user, against a read-only mount and a scratch copy, so
+nothing root-owned lands in the working tree:
+
+```sh
+docker run --rm -v "$(pwd)":/src:ro -w /tmp <ci-image> sh -c '
+  cp -r /src /tmp/work && cd /tmp/work && <test command>
+'
+```
+
+Write such tests so they do not depend on who runs them (create the account
+or owner they need, or skip with a stated reason), and do not hide a
+root-only failure by running the suite as the non-root user.
+
 The fix for a genuine missing-binary case belongs in the CI step itself
 (install the missing package, e.g. `apt-get install -y git` before the
 test step), not in the test code — the test code is right to use the

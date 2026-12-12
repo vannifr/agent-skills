@@ -44,6 +44,13 @@ A selector proven only on the "light" row is unproven.
   that tree exists (section 3). Documentation-only pushes may use the light
   layer in a clean clone.
 - CI: full layer, always, as its own named steps.
+- Never run the full verify synchronously in `pre-commit`: that costs
+  minutes per commit. Keep `pre-commit` light (secret scan, doc check, lane
+  choice), run the full verify in the background from `post-commit` and write
+  the tree stamp when it passes; `pre-push` then checks only the stamp. A
+  slow, network-bound scanner in `pre-push` belongs in CI only. Log hook
+  wait times and check them against a budget; background verify time does
+  not count against the hook budget.
 
 Measure before and after (per layer, per step) and record the numbers; a
 layering that does not shorten the push-to-green time is not worth its

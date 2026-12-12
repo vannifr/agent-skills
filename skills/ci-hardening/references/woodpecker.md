@@ -89,6 +89,11 @@ Written for Woodpecker; the same questions apply to other CI systems.
   container while a restart stays "pending" can mean the agent's capacity is
   held by orphaned tasks (check the agent log). Restart the agent, stop the
   orphaned run, start it again.
+- **An unreachable agent under high host load is overloaded, not down.** A
+  watchdog must not restart it, and must never start a second agent on the
+  host to compensate; check the load first and wait. A rescue rule such as
+  "start the host agent when CI stalls" duplicates capacity and is wrong
+  where the agent runs in a VM.
 - **Advisory steps:** list every step with `failure: ignore`; each needs a
   written reason.
 - **Secret-fetching steps failing with an auth error** and no code cause

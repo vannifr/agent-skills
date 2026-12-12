@@ -19,7 +19,8 @@ closing local/CI drift, use `ci-local-parity` first; hand parity findings
 ## Workflow
 
 **Default to audit-only** (steps 0-2, report, stop) unless the user asked
-for changes. Pushing to the default branch needs the owner's go-ahead.
+for changes. Push to the default branch only where the repository rules
+allow it; otherwise hand over a patch.
 Audit-only still delivers each fix as a ready-to-apply patch (a diff or a
 file), never as prose; "you may edit" is permission, not a request.
 
@@ -41,8 +42,9 @@ versus `git ls-files`; which images are unpinned. Then walk the checklist.
    stale while an audit stays open (a scheduled run fires, someone pushes):
    re-check the schedule and `HEAD..origin/<default>` right before fixing.
    Also read the role and commit rules in the agent rules (for example
-   "the orchestrator commits, executing agents never do"); when in doubt
-   have the owner confirm who may commit.
+   "the orchestrator commits, executing agents never do"); when the rule
+   is unclear take the restrictive reading (hand over a patch,
+   do not commit), note it in the report and continue with the rest.
    Repository governance wins over this skill: when the pipeline, hooks or
    gate scripts are protected, a blocked commit is an outcome ("operator-gated"), not
    an obstacle: [protected-pipelines.md](references/protected-pipelines.md).

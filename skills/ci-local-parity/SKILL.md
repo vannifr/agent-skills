@@ -264,6 +264,13 @@ runs the external check also makes this naturally less painful to do
 often — the check is already confirmed locally before the push, not a
 surprise afterward.
 
+**Shared trees and red main.** Manage only the worktrees and branches your
+own session created; never recommend or run `git stash drop`, `git branch
+-D`, a rebase or a reset in a tree another session may use. Handle a foreign
+worktree by reporting it. An autonomous loop checks the CI status of `main`
+before it starts a work package and stops on red; an unknown status is
+logged and the loop continues.
+
 ## CI pipeline structure: named steps, not one bundle
 
 One big `verify` block in CI hides *which* step failed. Separate, named
@@ -371,6 +378,12 @@ parity" as coverage reporting or secret scanning.
    package, e.g. `apt-get install -y git` before the test step), not in
    the test code — the test code is right to use the binary directly,
    it's the image that's missing it.
+4. **Tests that touch users, uids, ownership or permissions run once as
+   root in the CI image before the push.** The CI container is usually
+   root, the local shell is not, so a named-account lookup or a "foreign
+   owner" assumption is green locally and red in CI. Local green is not
+   evidence for these tests: command and write-safety in
+   [ci-examples.md](references/ci-examples.md).
 
 ## Report evidence in a fixed form
 
@@ -379,6 +392,11 @@ query the real CI system and report: commit SHA, pipeline number, status
 per step, and the gate values (test count, coverage %, quality-gate or
 audit result). When a gate is new, also show it failing once on a
 deliberate violation.
+
+**No pipeline is not green.** A repository without a CI definition, or one
+the CI system does not know (the CLI answers "not found"), has no evidence
+for "CI of HEAD is green": report it as red or unproven and add the
+pipeline, never as "nothing failed".
 
 ## Auditing or tightening an existing pipeline
 
