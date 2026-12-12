@@ -48,7 +48,9 @@ build files, hooks and CI files wait for a signature. A denylist of
 dangerous paths proved leaky review round after review round (a missed path
 or a renamed file slips through), an allowlist fails closed. Whenever the
 rules say "pipeline and gate files are protected", pair them with this
-allowlist rule and a must-fail test per class.
+allowlist rule and a must-fail test per class. A new file class waits for a
+signature by default (fail-closed); adding it to the allowlist is an
+explicit, reviewed change, never a silent one.
 
 Also check that the files that decide the gate (scan script, wrapper,
 sabotage drill) are under the same protection. If they are not, a weakening
